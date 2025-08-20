@@ -1,14 +1,40 @@
-# Getting Started with Create React App
+# AI Influencer App - Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This is the frontend React application for the AI Influencer App. The project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app) and provides a modern web interface for creating and managing virtual influencer personas.
 
-## Available Scripts
+## 🚀 Quick Start
+
+### Prerequisites
+
+- Node.js (v16 or higher)
+- npm or yarn package manager
+
+### Installation & Development
+
+1. Navigate to the frontend directory:
+   ```bash
+   cd frontend
+   ```
+
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+3. Start the development server:
+   ```bash
+   npm start
+   ```
+
+The app will open in your browser at `http://localhost:3000`.
+
+## 📚 Available Scripts
 
 In the project directory, you can run:
 
 ### `npm start`
 
-Runs the app in the development mode.\
+Runs the app in development mode.\
 Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
 
 The page will reload when you make changes.\
@@ -16,7 +42,7 @@ You may also see any lint errors in the console.
 
 ### `npm test`
 
-Launches the test runner in the interactive watch mode.\
+Launches the test runner in interactive watch mode.\
 See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
 
 ### `npm run build`
@@ -28,6 +54,48 @@ The build is minified and the filenames include the hashes.\
 Your app is ready to be deployed!
 
 See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+
+## 🏗️ Project Structure
+
+```
+frontend/
+├── public/          # Static assets
+├── src/
+│   ├── components/  # React components (future)
+│   │   ├── Influencer/  # Influencer management components
+│   │   ├── Profile/     # Profile components
+│   │   ├── Posts/       # Content generation components
+│   │   └── UI/          # Common UI components
+│   ├── App.js       # Main application component
+│   └── index.js     # React app entry point
+└── package.json     # Dependencies and scripts
+```
+
+## 🎯 Features
+
+The frontend currently displays:
+- Welcome message and app description
+- Feature roadmap and upcoming capabilities
+- Responsive design with modern styling
+
+### Planned Features:
+- Virtual influencer profile creation
+- AI-generated realistic images (Stable Diffusion)
+- AI-powered social media posts (GPT)
+- Multi-profile management
+- Content scheduling and analytics
+
+## 🔗 Backend Integration
+
+This frontend is designed to work with the AI Influencer App backend. Make sure the backend server is running on `http://localhost:5000` for full functionality.
+
+## 🤝 Contributing
+
+When adding new features:
+1. Create components in appropriate directories under `src/components/`
+2. Follow React best practices and hooks patterns
+3. Ensure responsive design compatibility
+4. Update this README with new features
 
 ### `npm run eject`
 

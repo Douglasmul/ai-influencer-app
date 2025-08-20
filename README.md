@@ -32,6 +32,11 @@ The AI Influencer App bridges the gap between artificial intelligence and social
 - **Material-UI** (planned) - Professional component library
 - **State Management** - Redux or Context API for complex state handling
 
+### Mobile
+- **React Native** with **Expo** - Cross-platform mobile application
+- **Expo Go** - Development and testing platform
+- **Native API Integration** - Camera, storage, and notifications
+
 ### AI Integration
 - **Hugging Face Transformers** - Open-source model integration
 - **Stable Diffusion API** - Image generation capabilities
@@ -45,7 +50,8 @@ The AI Influencer App bridges the gap between artificial intelligence and social
 │   ├── routes/             # API route definitions
 │   ├── models/             # Database schemas
 │   ├── middleware/         # Custom middleware functions
-│   └── server.js           # Main server entry point
+│   ├── index.js            # Main server entry point
+│   └── server.js           # Alternative server entry point
 ├── frontend/               # React.js client application
 │   ├── src/
 │   │   ├── components/     # React components
@@ -54,6 +60,10 @@ The AI Influencer App bridges the gap between artificial intelligence and social
 │   │   │   ├── Posts/      # Content generation components
 │   │   │   └── UI/         # Common UI components
 │   │   └── App.js          # Main React application
+├── mobile/                 # React Native mobile app (Expo)
+│   ├── App.js              # Main mobile application
+│   ├── app.json            # Expo configuration
+│   └── package.json        # Mobile dependencies
 └── README.md               # This file
 ```
 
@@ -63,7 +73,9 @@ The AI Influencer App bridges the gap between artificial intelligence and social
 - [x] Basic project structure setup
 - [x] Express.js backend configuration
 - [x] React.js frontend initialization
+- [x] React Native mobile app initialization
 - [x] Component structure planning
+- [x] Starter code and documentation
 - [ ] Database integration
 - [ ] Basic authentication system
 
@@ -84,7 +96,7 @@ The AI Influencer App bridges the gap between artificial intelligence and social
 ### Phase 4: Enhancement & Scaling
 - [ ] Advanced AI model fine-tuning
 - [ ] Real-time collaboration features
-- [ ] Mobile application development
+- [x] Mobile application development
 - [ ] Enterprise features and API
 - [ ] Community marketplace for templates
 
@@ -94,30 +106,71 @@ The AI Influencer App bridges the gap between artificial intelligence and social
 - Node.js (v16 or higher)
 - npm or yarn package manager
 - Git for version control
+- Expo CLI (for mobile development): `npm install -g @expo/cli`
 
-### Installation
+### Quick Start
 
-1. **Clone the repository**
+Each component can be run independently. Choose the components you want to develop:
+
+#### 🖥️ Backend API Server
+
+```bash
+cd backend
+npm install
+npm start
+```
+The backend server will run on `http://localhost:5000`
+
+**Available endpoints:**
+- Health check: `http://localhost:5000/api/health`
+- API info: `http://localhost:5000/`
+
+#### 🌐 Frontend Web Application
+
+```bash
+cd frontend  
+npm install
+npm start
+```
+The frontend application will run on `http://localhost:3000`
+
+#### 📱 Mobile Application (Expo)
+
+```bash
+cd mobile
+npm install
+npm start
+```
+
+Then:
+- Install Expo Go app on your phone
+- Scan the QR code to run the app
+- Or press `i` for iOS simulator, `a` for Android emulator
+
+### Full Development Setup
+
+To run all components simultaneously:
+
+1. **Clone and setup:**
    ```bash
    git clone https://github.com/Douglasmul/ai-influencer-app.git
    cd ai-influencer-app
    ```
 
-2. **Setup Backend**
+2. **Backend (Terminal 1):**
    ```bash
-   cd backend
-   npm install
-   npm start
+   cd backend && npm install && npm start
    ```
-   The backend server will run on `http://localhost:5000`
 
-3. **Setup Frontend**
+3. **Frontend (Terminal 2):**
    ```bash
-   cd frontend
-   npm install
-   npm start
+   cd frontend && npm install && npm start  
    ```
-   The frontend application will run on `http://localhost:3000`
+
+4. **Mobile (Terminal 3):**
+   ```bash
+   cd mobile && npm install && npm start
+   ```
 
 ### Development
 
