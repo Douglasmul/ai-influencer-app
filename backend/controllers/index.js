@@ -1,6 +1,18 @@
-// Controllers for handling business logic
-// Example: influencerController.js, profileController.js, postController.js
+/**
+ * Controllers index file
+ * Exports all controllers for easy importing
+ */
+
+const influencerController = require('./influencerController');
+
+// TODO: Add more controllers as the application grows
+// const authController = require('./authController');
+// const postController = require('./postController');
+// const campaignController = require('./campaignController');
 
 module.exports = {
-  // Controllers will be added here
+  influencerController
+  // authController,
+  // postController,
+  // campaignController
 };

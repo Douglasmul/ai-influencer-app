@@ -1,6 +1,17 @@
-// Middleware functions for authentication, validation, etc.
-// Example: auth.js, validation.js, errorHandler.js
+/**
+ * Middleware index file
+ * Exports all middleware functions for easy importing
+ */
+
+const { errorHandler, notFound, asyncHandler, AppError } = require('./errorHandler');
+const { validateBody, validateParams, validateQuery } = require('./validation');
 
 module.exports = {
-  // Middleware functions will be added here
+  errorHandler,
+  notFound,
+  asyncHandler,
+  AppError,
+  validateBody,
+  validateParams,
+  validateQuery
 };
