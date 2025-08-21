@@ -1,0 +1,18 @@
+{
+  "extends": ["expo"],
+  "env": {
+    "jest": true
+  },
+  "rules": {
+    "indent": ["error", 2],
+    "quotes": ["error", "single"],
+    "semi": ["error", "always"],
+    "no-unused-vars": ["error", { "argsIgnorePattern": "^_" }],
+    "no-console": "off",
+    "consistent-return": "error",
+    "curly": "error",
+    "eqeqeq": "error",
+    "no-multi-spaces": "error"
+  },
+  "ignorePatterns": ["node_modules/", "dist/", "build/", "coverage/"]
+}
