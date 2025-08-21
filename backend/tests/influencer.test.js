@@ -15,7 +15,7 @@ describe('Influencer Controller', () => {
 
       expect(res.body.success).toBe(true);
       expect(res.body.data).toBeInstanceOf(Array);
-      expect(res.body.count).toBeGreaterThan(0);
+      expect(res.body.pagination.total).toBeGreaterThan(0);
     });
   });
 

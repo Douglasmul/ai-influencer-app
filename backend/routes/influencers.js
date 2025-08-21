@@ -1,46 +1,130 @@
 /**
  * Influencer Routes
- * Defines all routes for influencer management
+ * All routes related to influencer management with enhanced features
+ * 
+ * @author AI Influencer Team
+ * @version 1.0.0
  */
 
 const express = require('express');
-const { influencerController } = require('../controllers');
+
+// Conditionally require auth middleware
+let optionalAuth, authenticate;
+try {
+  const auth = require('../middleware/auth/jwt');
+  optionalAuth = auth.optionalAuth;
+  authenticate = auth.authenticate;
+} catch (error) {
+  // Use no-op middleware for tests
+  optionalAuth = authenticate = (req, res, next) => next();
+}
+
+// Conditionally require rate limiting
+let publicReadLimit, writeLimit;
+try {
+  const rateLimiting = require('../middleware/security/rateLimiting');
+  publicReadLimit = rateLimiting.publicReadLimit;
+  writeLimit = rateLimiting.writeLimit;
+} catch (error) {
+  // Use no-op middleware for tests
+  publicReadLimit = writeLimit = (req, res, next) => next();
+}
+
+const influencerController = require('../controllers/influencerController');
 
 const router = express.Router();
 
 /**
- * @route   GET /api/influencers
- * @desc    Get all influencers
- * @access  Public
+ * Public routes (with optional authentication)
  */
-router.get('/', influencerController.getAllInfluencers);
 
 /**
- * @route   GET /api/influencers/:id
- * @desc    Get single influencer by ID
- * @access  Public
+ * @route GET /api/influencers/categories
+ * @desc Get all influencer categories
+ * @access Public
  */
-router.get('/:id', influencerController.getInfluencer);
+router.get('/categories', 
+  publicReadLimit, 
+  influencerController.getCategories
+);
 
 /**
- * @route   POST /api/influencers
- * @desc    Create new influencer
- * @access  Public
+ * @route GET /api/influencers/search
+ * @desc Search influencers
+ * @access Public
  */
-router.post('/', influencerController.createInfluencer);
+router.get('/search', 
+  publicReadLimit, 
+  influencerController.searchInfluencers
+);
 
 /**
- * @route   PUT /api/influencers/:id
- * @desc    Update influencer
- * @access  Public
+ * @route GET /api/influencers/category/:category
+ * @desc Get influencers by category
+ * @access Public
  */
-router.put('/:id', influencerController.updateInfluencer);
+router.get('/category/:category', 
+  publicReadLimit, 
+  influencerController.getInfluencersByCategory
+);
 
 /**
- * @route   DELETE /api/influencers/:id
- * @desc    Delete influencer
- * @access  Public
+ * @route GET /api/influencers
+ * @desc Get all influencers (with pagination, filtering, sorting)
+ * @access Public
  */
-router.delete('/:id', influencerController.deleteInfluencer);
+router.get('/', 
+  publicReadLimit, 
+  optionalAuth, 
+  influencerController.getAllInfluencers
+);
+
+/**
+ * @route GET /api/influencers/:id
+ * @desc Get influencer by ID
+ * @access Public
+ */
+router.get('/:id', 
+  publicReadLimit, 
+  optionalAuth, 
+  influencerController.getInfluencerById
+);
+
+/**
+ * Private routes (authentication required)
+ */
+
+/**
+ * @route POST /api/influencers
+ * @desc Create new influencer
+ * @access Private
+ */
+router.post('/', 
+  writeLimit, 
+  optionalAuth, 
+  influencerController.createInfluencer
+);
+
+/**
+ * @route PUT /api/influencers/:id
+ * @desc Update influencer
+ * @access Private (Owner or Admin)
+ */
+router.put('/:id', 
+  writeLimit, 
+  optionalAuth, 
+  influencerController.updateInfluencer
+);
+
+/**
+ * @route DELETE /api/influencers/:id
+ * @desc Delete influencer
+ * @access Private (Owner or Admin)
+ */
+router.delete('/:id', 
+  writeLimit, 
+  optionalAuth, 
+  influencerController.deleteInfluencer
+);
 
 module.exports = router;

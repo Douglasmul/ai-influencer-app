@@ -6,8 +6,8 @@
  * @version 1.0.0
  */
 
-const config = require('../../config');
-const { ValidationError } = require('../../middleware/errorHandler');
+const config = require('../config');
+const { ValidationError } = require('../middleware/errorHandler');
 
 /**
  * Parse pagination parameters from request

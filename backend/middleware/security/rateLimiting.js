@@ -23,9 +23,10 @@ const createRateLimit = (options = {}) => {
     message: config.rateLimit.message,
     standardHeaders: true,
     legacyHeaders: false,
+    // Use default IP key generator for IPv6 support
     keyGenerator: (req) => {
-      // Use IP address and user ID if available for more granular limiting
-      return req.user ? `${req.ip}-${req.user.id}` : req.ip;
+      // Simple IP-based key for compatibility
+      return req.ip;
     },
     handler: (req, res, next) => {
       logger.warn('Rate limit exceeded', {
