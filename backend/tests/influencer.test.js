@@ -37,7 +37,7 @@ describe('Influencer Controller', () => {
         .expect(404);
 
       expect(res.body.success).toBe(false);
-      expect(res.body.error).toContain('not found');
+      expect(res.body.error.message).toContain('not found');
     });
 
     it('should return 404 for invalid route', async () => {
@@ -90,7 +90,7 @@ describe('Influencer Controller', () => {
         .expect(400);
 
       expect(res.body.success).toBe(false);
-      expect(res.body.error).toContain('required');
+      expect(res.body.error.message).toContain('required');
     });
 
     it('should return 400 for invalid email format', async () => {
@@ -102,7 +102,7 @@ describe('Influencer Controller', () => {
         .expect(400);
 
       expect(res.body.success).toBe(false);
-      expect(res.body.error).toContain('email');
+      expect(res.body.error.message).toContain('email');
     });
 
     it('should return 400 for duplicate username', async () => {
@@ -114,7 +114,7 @@ describe('Influencer Controller', () => {
         .expect(400);
 
       expect(res.body.success).toBe(false);
-      expect(res.body.error).toContain('Username already exists');
+      expect(res.body.error.message).toContain('Username already exists');
     });
   });
 
@@ -142,7 +142,7 @@ describe('Influencer Controller', () => {
         .expect(404);
 
       expect(res.body.success).toBe(false);
-      expect(res.body.error).toContain('not found');
+      expect(res.body.error.message).toContain('not found');
     });
 
     it('should return 400 for invalid update data', async () => {
@@ -154,7 +154,7 @@ describe('Influencer Controller', () => {
         .expect(400);
 
       expect(res.body.success).toBe(false);
-      expect(res.body.error).toContain('email');
+      expect(res.body.error.message).toContain('email');
     });
   });
 
@@ -174,7 +174,7 @@ describe('Influencer Controller', () => {
         .expect(404);
 
       expect(res.body.success).toBe(false);
-      expect(res.body.error).toContain('not found');
+      expect(res.body.error.message).toContain('not found');
     });
   });
 });
