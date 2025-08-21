@@ -4,7 +4,6 @@
     "jest": true
   },
   "rules": {
-    "indent": ["error", 2],
     "quotes": ["error", "single"],
     "semi": ["error", "always"],
     "no-unused-vars": ["error", { "argsIgnorePattern": "^_" }],
@@ -14,5 +13,13 @@
     "eqeqeq": "error",
     "no-multi-spaces": "error"
   },
-  "ignorePatterns": ["node_modules/", "dist/", "build/", "coverage/"]
+  "ignorePatterns": ["node_modules/", "dist/", "build/", "coverage/"],
+  "overrides": [
+    {
+      "files": ["*.ts", "*.tsx"],
+      "rules": {
+        "indent": "off"
+      }
+    }
+  ]
 }

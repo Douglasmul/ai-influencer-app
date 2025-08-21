@@ -4,6 +4,9 @@
  */
 
 export { default as ProfileCard } from './ProfileCard';
+export { default as CustomButton } from './CustomButton';
+export { default as AnalyticsChart } from './AnalyticsChart';
+export { default as ErrorBoundary } from './ErrorBoundary';
 
 /**
  * TODO: Export additional components as they are created
