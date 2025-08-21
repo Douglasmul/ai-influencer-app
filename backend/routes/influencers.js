@@ -69,9 +69,88 @@ router.get('/category/:category',
 );
 
 /**
- * @route GET /api/influencers
- * @desc Get all influencers (with pagination, filtering, sorting)
- * @access Public
+ * @swagger
+ * /influencers:
+ *   get:
+ *     summary: Get all influencers
+ *     description: Retrieve a paginated list of influencers with optional filtering and sorting
+ *     tags: [Influencers]
+ *     parameters:
+ *       - in: query
+ *         name: page
+ *         schema:
+ *           type: integer
+ *           minimum: 1
+ *           default: 1
+ *         description: Page number
+ *       - in: query
+ *         name: limit
+ *         schema:
+ *           type: integer
+ *           minimum: 1
+ *           maximum: 100
+ *           default: 20
+ *         description: Number of items per page
+ *       - in: query
+ *         name: sortBy
+ *         schema:
+ *           type: string
+ *           enum: [name, username, followers, category, createdAt, updatedAt]
+ *           default: createdAt
+ *         description: Field to sort by
+ *       - in: query
+ *         name: sortOrder
+ *         schema:
+ *           type: string
+ *           enum: [asc, desc]
+ *           default: desc
+ *         description: Sort order
+ *       - in: query
+ *         name: category
+ *         schema:
+ *           type: string
+ *           enum: [lifestyle, tech, fitness, travel, food, fashion]
+ *         description: Filter by category
+ *       - in: query
+ *         name: search
+ *         schema:
+ *           type: string
+ *         description: Search across name, username, bio, and category
+ *     responses:
+ *       200:
+ *         description: Successful response
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: true
+ *                 message:
+ *                   type: string
+ *                   example: "Influencers retrieved successfully"
+ *                 data:
+ *                   type: array
+ *                   items:
+ *                     $ref: '#/components/schemas/Influencer'
+ *                 pagination:
+ *                   $ref: '#/components/schemas/PaginationMeta'
+ *                 sorting:
+ *                   type: object
+ *                   properties:
+ *                     sortBy:
+ *                       type: string
+ *                       example: createdAt
+ *                     sortOrder:
+ *                       type: string
+ *                       example: desc
+ *       500:
+ *         description: Server error
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponse'
  */
 router.get('/', 
   publicReadLimit, 
@@ -80,9 +159,41 @@ router.get('/',
 );
 
 /**
- * @route GET /api/influencers/:id
- * @desc Get influencer by ID
- * @access Public
+ * @swagger
+ * /influencers/{id}:
+ *   get:
+ *     summary: Get influencer by ID
+ *     description: Retrieve a specific influencer by their ID
+ *     tags: [Influencers]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: Influencer ID
+ *     responses:
+ *       200:
+ *         description: Successful response
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: true
+ *                 message:
+ *                   type: string
+ *                   example: "Influencer retrieved successfully"
+ *                 data:
+ *                   $ref: '#/components/schemas/Influencer'
+ *       404:
+ *         description: Influencer not found
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponse'
  */
 router.get('/:id', 
   publicReadLimit, 
@@ -95,9 +206,48 @@ router.get('/:id',
  */
 
 /**
- * @route POST /api/influencers
- * @desc Create new influencer
- * @access Private
+ * @swagger
+ * /influencers:
+ *   post:
+ *     summary: Create new influencer
+ *     description: Create a new influencer profile
+ *     tags: [Influencers]
+ *     security:
+ *       - bearerAuth: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/InfluencerCreate'
+ *     responses:
+ *       201:
+ *         description: Influencer created successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: true
+ *                 message:
+ *                   type: string
+ *                   example: "Influencer created successfully"
+ *                 data:
+ *                   $ref: '#/components/schemas/Influencer'
+ *       400:
+ *         description: Validation error
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponse'
+ *       401:
+ *         description: Authentication required
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponse'
  */
 router.post('/', 
   writeLimit, 

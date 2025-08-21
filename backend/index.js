@@ -50,6 +50,26 @@ app.get('/', (req, res) => {
 // API routes
 app.use('/api', routes);
 
+// Swagger documentation (only in development and test environments)
+if (config.server.env !== 'production') {
+  try {
+    const { swaggerSpec, swaggerUi, swaggerUiOptions } = require('./docs/swagger');
+    
+    // Swagger JSON endpoint
+    app.get('/api/docs/swagger.json', (req, res) => {
+      res.setHeader('Content-Type', 'application/json');
+      res.send(swaggerSpec);
+    });
+    
+    // Swagger UI
+    app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec, swaggerUiOptions));
+    
+    console.log(`📖 Swagger documentation will be available at http://localhost:${config.server.port}/api/docs`);
+  } catch (error) {
+    console.warn('⚠️  Swagger documentation could not be loaded:', error.message);
+  }
+}
+
 // 404 handler for undefined routes
 app.use(notFound);
 
