@@ -137,3 +137,9 @@ dist
 # Vite logs files
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+
+# Additional project-specific ignores
+frontend/build/
+mobile/.expo/
+mobile/expo-env.d.ts
+setup.sh.log

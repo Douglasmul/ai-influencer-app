@@ -80,7 +80,10 @@ export const AppProvider: React.FC<AppProviderProps> = ({ children }) => {
       await new Promise(resolve => setTimeout(resolve, 1000));
       
       // Mock data would be fetched here
-      console.log('Data refreshed');
+      // Only log in non-test environment
+      if (process.env.NODE_ENV !== 'test') {
+        console.log('Data refreshed');
+      }
       setError(null);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to refresh data');
