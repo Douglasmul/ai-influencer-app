@@ -115,7 +115,9 @@ const AnalyticsScreen: React.FC<AnalyticsScreenProps> = ({ route, navigation }) 
    */
   const handleExportAnalytics = () => {
     // TODO: Implement analytics export functionality
-    console.log('Export analytics requested');
+    if (process.env.NODE_ENV !== 'test') {
+      console.log('Export analytics requested');
+    }
   };
 
   // Load data on component mount and period change

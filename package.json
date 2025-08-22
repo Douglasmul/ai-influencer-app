@@ -1,0 +1,44 @@
+{
+  "name": "ai-influencer-app",
+  "version": "1.0.0",
+  "description": "Full-stack AI Influencer App with backend, frontend, and mobile components",
+  "private": true,
+  "scripts": {
+    "setup:all": "npm run setup:env && npm run install:all",
+    "setup:env": "cp backend/.env.example backend/.env",
+    "install:all": "npm run install:backend && npm run install:frontend && npm run install:mobile",
+    "install:backend": "cd backend && npm install",
+    "install:frontend": "cd frontend && npm install", 
+    "install:mobile": "cd mobile && npm install",
+    "test:all": "npm run test:backend && npm run test:frontend && npm run test:mobile",
+    "test:backend": "cd backend && npm test",
+    "test:frontend": "cd frontend && npm test -- --watchAll=false",
+    "test:mobile": "cd mobile && npm test -- --watchAll=false",
+    "build:all": "npm run build:frontend",
+    "build:frontend": "cd frontend && npm run build",
+    "lint:all": "npm run lint:backend && npm run lint:mobile",
+    "lint:backend": "cd backend && npm run lint",
+    "lint:mobile": "cd mobile && npm run lint",
+    "start:backend": "cd backend && npm run dev",
+    "start:frontend": "cd frontend && npm start",
+    "start:mobile": "cd mobile && npm start",
+    "verify:all": "npm run test:all && npm run build:all && npm run lint:all"
+  },
+  "keywords": [
+    "ai",
+    "influencer",
+    "social-media",
+    "react",
+    "react-native",
+    "nodejs",
+    "express",
+    "fullstack"
+  ],
+  "author": "",
+  "license": "MIT",
+  "workspaces": [
+    "backend",
+    "frontend", 
+    "mobile"
+  ]
+}
