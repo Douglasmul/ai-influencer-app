@@ -38,14 +38,8 @@ jest.mock('@react-navigation/native', () => {
   };
 });
 
-// Mock React Native modules
-jest.mock('react-native/Libraries/Animated/NativeAnimatedHelper');
-
 // Global test utilities
 global.fetch = jest.fn();
-
-// Silence the warning: Animated: `useNativeDriver` is not supported
-jest.mock('react-native/Libraries/Animated/NativeAnimatedHelper');
 
 // Mock console methods in tests to reduce noise
 const originalError = console.error;

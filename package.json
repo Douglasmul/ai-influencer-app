@@ -38,7 +38,7 @@
   "license": "MIT",
   "workspaces": [
     "backend",
-    "frontend", 
+    "frontend",
     "mobile"
   ]
 }
