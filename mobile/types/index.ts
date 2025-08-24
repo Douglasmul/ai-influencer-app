@@ -3,6 +3,9 @@
  * Comprehensive type system for type safety and developer experience
  */
 
+// Import TextStyle from react-native for proper typing
+import { TextStyle } from 'react-native';
+
 export interface Influencer {
   id: number;
   name: string;
@@ -103,6 +106,3 @@ export interface NavigationParams {
   Settings: undefined;
   InfluencerProfile: { influencerId: number };
 }
-
-// Import TextStyle from react-native for proper typing
-import { TextStyle } from 'react-native';

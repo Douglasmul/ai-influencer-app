@@ -177,7 +177,7 @@ const convertToAppError = (err) => {
  * @param {Object} res - Express response object
  * @param {Function} next - Express next middleware function
  */
-const errorHandler = (err, req, res, next) => {
+const errorHandler = (err, req, res, _next) => {
   const error = convertToAppError(err);
 
   // Log error with context
@@ -251,7 +251,7 @@ const validate = (schema, source = 'body') => {
       return next(new ValidationError(message));
     }
 
-    next();
+    return next();
   };
 };
 

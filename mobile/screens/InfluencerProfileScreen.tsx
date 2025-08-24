@@ -4,14 +4,13 @@
  * Features profile editing, content generation, and performance tracking
  */
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import {
   View,
   Text,
   ScrollView,
   StyleSheet,
   SafeAreaView,
-  Image,
   TouchableOpacity,
   Alert,
   ActivityIndicator,
@@ -44,12 +43,11 @@ interface InfluencerProfileScreenProps {
  */
 const InfluencerProfileScreen: React.FC<InfluencerProfileScreenProps> = ({ route, navigation }) => {
   const { theme } = useTheme();
-  const { getInfluencerById, getInfluencerStats, updateInfluencer, deleteInfluencer } = useInfluencerData();
+  const { getInfluencerById, getInfluencerStats } = useInfluencerData();
   
   const [influencer, setInfluencer] = useState<Influencer | null>(null);
   const [stats, setStats] = useState<InfluencerStats | null>(null);
   const [loading, setLoading] = useState(true);
-  const [updating, setUpdating] = useState(false);
   const [activeTab, setActiveTab] = useState<'overview' | 'content' | 'analytics'>('overview');
 
   const { influencerId } = route.params;
@@ -57,7 +55,7 @@ const InfluencerProfileScreen: React.FC<InfluencerProfileScreenProps> = ({ route
   /**
    * Load influencer data and statistics
    */
-  const loadInfluencerData = async () => {
+  const loadInfluencerData = useCallback(async () => {
     setLoading(true);
     try {
       const influencerData = getInfluencerById(influencerId);
@@ -77,31 +75,31 @@ const InfluencerProfileScreen: React.FC<InfluencerProfileScreenProps> = ({ route
     } finally {
       setLoading(false);
     }
-  };
+  }, [influencerId, getInfluencerById, getInfluencerStats, navigation]);
 
   /**
    * Handle influencer profile update
    * @param updates - Partial influencer data to update
    */
-  const handleUpdateInfluencer = async (updates: Partial<Influencer>) => {
-    if (!influencer) return;
-    
-    setUpdating(true);
-    try {
-      const success = await updateInfluencer(influencerId, updates);
-      if (success) {
-        setInfluencer(prev => prev ? { ...prev, ...updates } : null);
-        Alert.alert('Success', 'Profile updated successfully');
-      } else {
-        Alert.alert('Error', 'Failed to update profile');
-      }
-    } catch (error) {
-      console.error('Failed to update influencer:', error);
-      Alert.alert('Error', 'Failed to update profile');
-    } finally {
-      setUpdating(false);
-    }
-  };
+  // const handleUpdateInfluencer = async (updates: Partial<Influencer>) => {
+  //   if (!influencer) {return;}
+  //   
+  //   setUpdating(true);
+  //   try {
+  //     const success = await updateInfluencer(influencerId, updates);
+  //     if (success) {
+  //       setInfluencer(prev => prev ? { ...prev, ...updates } : null);
+  //       Alert.alert('Success', 'Profile updated successfully');
+  //     } else {
+  //       Alert.alert('Error', 'Failed to update profile');
+  //     }
+  //   } catch (error) {
+  //     console.error('Failed to update influencer:', error);
+  //     Alert.alert('Error', 'Failed to update profile');
+  //   } finally {
+  //     setUpdating(false);
+  //   }
+  // };
 
   /**
    * Handle content generation
@@ -165,7 +163,7 @@ const InfluencerProfileScreen: React.FC<InfluencerProfileScreenProps> = ({ route
   // Load data on component mount
   useEffect(() => {
     loadInfluencerData();
-  }, [influencerId]);
+  }, [influencerId, loadInfluencerData]);
 
   const styles = createStyles(theme);
 
@@ -276,7 +274,7 @@ const InfluencerProfileScreen: React.FC<InfluencerProfileScreenProps> = ({ route
                 <Text style={styles.detailLabel}>Verified</Text>
                 <View style={styles.verifiedBadge}>
                   <Ionicons 
-                    name={influencer.verified ? "checkmark-circle" : "close-circle"} 
+                    name={influencer.verified ? 'checkmark-circle' : 'close-circle'} 
                     size={16} 
                     color={influencer.verified ? theme.colors.success : theme.colors.error} 
                   />

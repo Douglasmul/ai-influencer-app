@@ -12,7 +12,7 @@
 
 const bcrypt = require('bcryptjs');
 const config = require('../config');
-const { ValidationError, ConflictError, NotFoundError } = require('../middleware/errorHandler');
+const { ConflictError, NotFoundError } = require('../middleware/errorHandler');
 
 /**
  * User schema placeholder
@@ -137,7 +137,7 @@ const getAllUsers = (options = {}) => {
 
   // Remove passwords from response
   return paginatedUsers.map(user => {
-    const { password, ...userWithoutPassword } = user;
+    const { password, ...userWithoutPassword } = user; // eslint-disable-line no-unused-vars
     return userWithoutPassword;
   });
 };
@@ -156,7 +156,7 @@ const getUserById = (id, includePassword = false) => {
   }
 
   if (!includePassword) {
-    const { password, ...userWithoutPassword } = user;
+    const { password, ...userWithoutPassword } = user; // eslint-disable-line no-unused-vars
     return userWithoutPassword;
   }
 
@@ -177,7 +177,7 @@ const getUserByEmail = (email, includePassword = false) => {
   }
 
   if (!includePassword) {
-    const { password, ...userWithoutPassword } = user;
+    const { password, ...userWithoutPassword } = user; // eslint-disable-line no-unused-vars
     return userWithoutPassword;
   }
 
@@ -198,7 +198,7 @@ const getUserByUsername = (username, includePassword = false) => {
   }
 
   if (!includePassword) {
-    const { password, ...userWithoutPassword } = user;
+    const { password, ...userWithoutPassword } = user; // eslint-disable-line no-unused-vars
     return userWithoutPassword;
   }
 
@@ -253,7 +253,7 @@ const createUser = async (userData) => {
   users.push(newUser);
 
   // Return user without password
-  const { password, ...userWithoutPassword } = newUser;
+  const { password, ...userWithoutPassword } = newUser; // eslint-disable-line no-unused-vars
   return userWithoutPassword;
 };
 
@@ -300,7 +300,7 @@ const updateUser = async (id, updateData) => {
   };
 
   // Return updated user without password
-  const { password, ...userWithoutPassword } = users[userIndex];
+  const { password, ...userWithoutPassword } = users[userIndex]; // eslint-disable-line no-unused-vars
   return userWithoutPassword;
 };
 
@@ -340,7 +340,7 @@ const verifyPassword = async (email, password) => {
   }
 
   // Return user without password
-  const { password: _, ...userWithoutPassword } = user;
+  const { password: userPassword, ...userWithoutPassword } = user; // eslint-disable-line no-unused-vars
   return userWithoutPassword;
 };
 

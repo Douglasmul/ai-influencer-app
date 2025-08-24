@@ -3,8 +3,8 @@
  * Provides CRUD operations and data fetching for influencers
  */
 
-import { useState, useEffect } from 'react';
-import { Influencer, InfluencerStats, APIResponse } from '../types';
+import { useState } from 'react';
+import { Influencer, InfluencerStats } from '../types';
 import { useApp } from '../context';
 import { apiClient } from '../utils';
 
@@ -13,11 +13,11 @@ interface UseInfluencerDataReturn {
   loading: boolean;
   error: string | null;
   refreshInfluencers: () => Promise<void>;
-  getInfluencerById: (id: number) => Influencer | undefined;
-  getInfluencerStats: (id: number) => Promise<InfluencerStats | null>;
-  createInfluencer: (data: Omit<Influencer, 'id'>) => Promise<Influencer | null>;
-  updateInfluencer: (id: number, data: Partial<Influencer>) => Promise<boolean>;
-  deleteInfluencer: (id: number) => Promise<boolean>;
+  getInfluencerById: (_id: number) => Influencer | undefined;
+  getInfluencerStats: (_id: number) => Promise<InfluencerStats | null>;
+  createInfluencer: (_data: Omit<Influencer, 'id'>) => Promise<Influencer | null>;
+  updateInfluencer: (_id: number, _data: Partial<Influencer>) => Promise<boolean>;
+  deleteInfluencer: (_id: number) => Promise<boolean>;
 }
 
 /**

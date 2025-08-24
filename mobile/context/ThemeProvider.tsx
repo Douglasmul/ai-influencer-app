@@ -5,14 +5,14 @@
 
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { Appearance, ColorSchemeName } from 'react-native';
-import { Theme, UserPreferences } from '../types';
+import { Theme } from '../types';
 import { lightTheme, darkTheme } from './theme';
 
 interface ThemeContextType {
   theme: Theme;
   isDark: boolean;
   toggleTheme: () => void;
-  setThemeMode: (mode: 'light' | 'dark' | 'system') => void;
+  setThemeMode: (_mode: 'light' | 'dark' | 'system') => void;
   themeMode: 'light' | 'dark' | 'system';
 }
 

@@ -11,13 +11,13 @@ interface AppContextType {
   influencers: Influencer[];
   loading: boolean;
   error: string | null;
-  setUser: (user: User | null) => void;
-  setInfluencers: (influencers: Influencer[]) => void;
-  addInfluencer: (influencer: Influencer) => void;
-  updateInfluencer: (id: number, updates: Partial<Influencer>) => void;
-  deleteInfluencer: (id: number) => void;
-  setLoading: (loading: boolean) => void;
-  setError: (error: string | null) => void;
+  setUser: (_user: User | null) => void;
+  setInfluencers: (_influencers: Influencer[]) => void;
+  addInfluencer: (_influencer: Influencer) => void;
+  updateInfluencer: (_id: number, _updates: Partial<Influencer>) => void;
+  deleteInfluencer: (_id: number) => void;
+  setLoading: (_loading: boolean) => void;
+  setError: (_error: string | null) => void;
   refreshData: () => Promise<void>;
 }
 

@@ -49,7 +49,6 @@ const AnalyticsChart: React.FC<AnalyticsChartProps> = ({
   type = 'line',
   showGrid = true,
   showLabels = true,
-  animated = false,
 }) => {
   const { theme } = useTheme();
   const chartColor = color || theme.colors.primary;
@@ -68,7 +67,7 @@ const AnalyticsChart: React.FC<AnalyticsChartProps> = ({
     const minValue = Math.min(...values);
     const range = maxValue - minValue;
     
-    if (range === 0) return values.map(() => chartHeight / 2);
+    if (range === 0) {return values.map(() => chartHeight / 2);}
     
     return values.map(value => {
       const normalized = ((value - minValue) / range) * (chartHeight - 20) + 10;
@@ -91,20 +90,20 @@ const AnalyticsChart: React.FC<AnalyticsChartProps> = ({
    * @param points - Array of normalized points
    * @returns SVG path string
    */
-  const generateLinePath = (points: number[]): string => {
-    if (points.length === 0) return '';
-    
-    const pointSpacing = chartWidth / (points.length - 1);
-    let path = `M 0 ${points[0]}`;
-    
-    for (let i = 1; i < points.length; i++) {
-      const x = i * pointSpacing;
-      const y = points[i];
-      path += ` L ${x} ${y}`;
-    }
-    
-    return path;
-  };
+  // const generateLinePath = (points: number[]): string => {
+  //   if (points.length === 0) {return '';}
+  //   
+  //   const pointSpacing = chartWidth / (points.length - 1);
+  //   let path = `M 0 ${points[0]}`;
+  //   
+  //   for (let i = 1; i < points.length; i++) {
+  //     const x = i * pointSpacing;
+  //     const y = points[i];
+  //     path += ` L ${x} ${y}`;
+  //   }
+  //   
+  //   return path;
+  // };
 
   if (!data || data.length === 0) {
     return (
@@ -166,7 +165,7 @@ const AnalyticsChart: React.FC<AnalyticsChartProps> = ({
             })}
             {/* Connect lines between points */}
             {normalizedValues.map((y, index) => {
-              if (index === normalizedValues.length - 1) return null;
+              if (index === normalizedValues.length - 1) {return null;}
               
               const x1 = index * pointSpacing;
               const y1 = y;

@@ -15,13 +15,13 @@ const API_TIMEOUT = 10000; // 10 seconds
 /**
  * HTTP methods enum
  */
-enum HttpMethod {
-  GET = 'GET',
-  POST = 'POST',
-  PUT = 'PUT',
-  DELETE = 'DELETE',
-  PATCH = 'PATCH',
-}
+// enum HttpMethod {
+//   GET = 'GET',
+//   POST = 'POST',
+//   PUT = 'PUT',
+//   DELETE = 'DELETE',
+//   PATCH = 'PATCH',
+// }
 
 /**
  * Base API client class
@@ -302,7 +302,7 @@ export const mockApiClient = {
     };
   },
 
-  async getInfluencerStats(id: number): Promise<APIResponse<InfluencerStats>> {
+  async getInfluencerStats(_id: number): Promise<APIResponse<InfluencerStats>> {
     await new Promise(resolve => setTimeout(resolve, 300));
     
     return {

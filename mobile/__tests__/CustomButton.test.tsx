@@ -66,7 +66,7 @@ describe('CustomButton', () => {
   });
 
   it('renders with different variants', () => {
-    const variants: Array<'primary' | 'secondary' | 'outline' | 'ghost'> = [
+    const variants: ('primary' | 'secondary' | 'outline' | 'ghost')[] = [
       'primary',
       'secondary',
       'outline',
@@ -85,7 +85,7 @@ describe('CustomButton', () => {
   });
 
   it('renders with different sizes', () => {
-    const sizes: Array<'small' | 'medium' | 'large'> = ['small', 'medium', 'large'];
+    const sizes: ('small' | 'medium' | 'large')[] = ['small', 'medium', 'large'];
 
     sizes.forEach(size => {
       const { getByText } = render(

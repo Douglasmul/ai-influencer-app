@@ -191,7 +191,9 @@ export const AnimatedText: React.FC<AnimatedTextProps> = ({
   const [displayText, setDisplayText] = React.useState(typewriterEffect ? '' : children);
 
   useEffect(() => {
-    if (!typewriterEffect) return;
+    if (!typewriterEffect) {
+      return undefined;
+    }
 
     let index = 0;
     const timer = setInterval(() => {
@@ -203,7 +205,9 @@ export const AnimatedText: React.FC<AnimatedTextProps> = ({
       }
     }, typewriterDelay);
 
-    return () => clearInterval(timer);
+    return () => {
+      clearInterval(timer);
+    };
   }, [children, typewriterEffect, typewriterDelay]);
 
   return (

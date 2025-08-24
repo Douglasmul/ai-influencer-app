@@ -3,8 +3,8 @@
  * Handles user authentication, session management, and auth state
  */
 
-import { useState, useEffect } from 'react';
-import { User, APIResponse } from '../types';
+import { useState, useEffect, useCallback } from 'react';
+import { User } from '../types';
 import { useApp } from '../context';
 import { apiClient, secureStorage } from '../utils';
 
@@ -13,11 +13,11 @@ interface UseAuthReturn {
   isAuthenticated: boolean;
   isLoading: boolean;
   error: string | null;
-  login: (email: string, password: string) => Promise<boolean>;
+  login: (_email: string, _password: string) => Promise<boolean>;
   logout: () => Promise<void>;
-  register: (email: string, password: string, name: string) => Promise<boolean>;
-  resetPassword: (email: string) => Promise<boolean>;
-  updateProfile: (data: Partial<User>) => Promise<boolean>;
+  register: (_email: string, _password: string, _name: string) => Promise<boolean>;
+  resetPassword: (_email: string) => Promise<boolean>;
+  updateProfile: (_data: Partial<User>) => Promise<boolean>;
   refreshSession: () => Promise<void>;
 }
 
@@ -39,12 +39,12 @@ export const useAuth = (): UseAuthReturn => {
    */
   useEffect(() => {
     initializeAuth();
-  }, []);
+  }, [initializeAuth]);
 
   /**
    * Initialize authentication state from secure storage
    */
-  const initializeAuth = async () => {
+  const initializeAuth = useCallback(async () => {
     setIsLoading(true);
     try {
       const token = await secureStorage.getItem('authToken');
@@ -56,7 +56,8 @@ export const useAuth = (): UseAuthReturn => {
     } finally {
       setIsLoading(false);
     }
-  };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   /**
    * Login user with email and password
@@ -187,7 +188,7 @@ export const useAuth = (): UseAuthReturn => {
    * @returns Promise resolving to success boolean
    */
   const updateProfile = async (data: Partial<User>): Promise<boolean> => {
-    if (!user) return false;
+    if (!user) {return false;}
     
     setIsLoading(true);
     setError(null);
@@ -214,7 +215,7 @@ export const useAuth = (): UseAuthReturn => {
   /**
    * Refresh user session and data
    */
-  const refreshSession = async (): Promise<void> => {
+  const refreshSession = useCallback(async (): Promise<void> => {
     try {
       const token = await secureStorage.getItem('authToken');
       if (!token) {
@@ -234,7 +235,8 @@ export const useAuth = (): UseAuthReturn => {
       console.error('Session refresh failed:', err);
       await logout();
     }
-  };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return {
     user,
