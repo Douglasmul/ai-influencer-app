@@ -198,7 +198,7 @@ const authorize = (requiredRoles = [], requiredPermissions = []) => {
     }
 
     logger.logAuth('authorization_success', req.user, req, true);
-    next();
+    return next();
   };
 };
 
@@ -230,9 +230,9 @@ const requireOwnership = (getResourceOwnerId) => {
         return next(new AuthorizationError('You can only access your own resources'));
       }
       
-      next();
+      return next();
     } catch (error) {
-      next(error);
+      return next(error);
     }
   };
 };

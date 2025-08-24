@@ -15,8 +15,8 @@ const { ValidationError } = require('../../middleware/errorHandler');
  * @returns {Object} Parsed pagination options
  */
 const parsePagination = (query) => {
-  const page = parseInt(query.page) || 1;
-  const limit = parseInt(query.limit) || config.pagination.defaultLimit;
+  const page = parseInt(query.page, 10) || 1;
+  const limit = parseInt(query.limit, 10) || config.pagination.defaultLimit;
 
   // Validate pagination parameters
   if (page < 1) {
@@ -63,7 +63,9 @@ const parseSorting = (query, allowedFields = []) => {
       const aValue = getNestedValue(a, sortBy);
       const bValue = getNestedValue(b, sortBy);
 
-      if (aValue === bValue) return 0;
+      if (aValue === bValue) {
+        return 0;
+      }
       
       const comparison = aValue < bValue ? -1 : 1;
       return sortOrder === 'asc' ? comparison : -comparison;
@@ -139,8 +141,12 @@ const parseFilterValue = (value) => {
  */
 const castValue = (value) => {
   // Boolean
-  if (value === 'true') return true;
-  if (value === 'false') return false;
+  if (value === 'true') {
+    return true;
+  }
+  if (value === 'false') {
+    return false;
+  }
 
   // Number
   if (!isNaN(value) && !isNaN(parseFloat(value))) {
@@ -179,7 +185,9 @@ const applyFilters = (data, filters, searchFields = []) => {
 
   // Apply other filters
   for (const [field, filter] of Object.entries(filters)) {
-    if (field === 'search') continue;
+    if (field === 'search') {
+      continue;
+    }
 
     filtered = filtered.filter(item => {
       const value = getNestedValue(item, field);
@@ -200,28 +208,28 @@ const matchesFilter = (value, filter) => {
   const { operator, value: filterValue } = filter;
 
   switch (operator) {
-    case 'eq':
-      return value === filterValue;
-    case 'ne':
-      return value !== filterValue;
-    case 'gt':
-      return value > filterValue;
-    case 'gte':
-      return value >= filterValue;
-    case 'lt':
-      return value < filterValue;
-    case 'lte':
-      return value <= filterValue;
-    case 'in':
-      return Array.isArray(filterValue) && filterValue.includes(value);
-    case 'nin':
-      return Array.isArray(filterValue) && !filterValue.includes(value);
-    case 'regex':
-      return new RegExp(filterValue, 'i').test(value);
-    case 'exists':
-      return filterValue ? value !== null && value !== undefined : value == null;
-    default:
-      return value === filterValue;
+  case 'eq':
+    return value === filterValue;
+  case 'ne':
+    return value !== filterValue;
+  case 'gt':
+    return value > filterValue;
+  case 'gte':
+    return value >= filterValue;
+  case 'lt':
+    return value < filterValue;
+  case 'lte':
+    return value <= filterValue;
+  case 'in':
+    return Array.isArray(filterValue) && filterValue.includes(value);
+  case 'nin':
+    return Array.isArray(filterValue) && !filterValue.includes(value);
+  case 'regex':
+    return new RegExp(filterValue, 'i').test(value);
+  case 'exists':
+    return filterValue ? value !== null && value !== undefined : value === null;
+  default:
+    return value === filterValue;
   }
 };
 

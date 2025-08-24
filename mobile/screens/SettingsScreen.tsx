@@ -35,8 +35,8 @@ interface SettingsScreenProps {
  * @param navigation - Navigation object for screen transitions
  * @returns Settings screen component
  */
-const SettingsScreen: React.FC<SettingsScreenProps> = ({ navigation }) => {
-  const { theme, isDark, toggleTheme, themeMode, setThemeMode } = useTheme();
+const SettingsScreen: React.FC<SettingsScreenProps> = ({ navigation: _navigation }) => {
+  const { theme } = useTheme();
   const { user } = useApp();
   const { logout } = useAuth();
   

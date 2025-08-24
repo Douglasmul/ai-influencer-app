@@ -4,7 +4,7 @@
  * Features interactive charts, metrics overview, and performance insights
  */
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import {
   View,
   Text,
@@ -40,7 +40,7 @@ interface AnalyticsScreenProps {
  * @param navigation - Navigation object for screen transitions
  * @returns Analytics screen component
  */
-const AnalyticsScreen: React.FC<AnalyticsScreenProps> = ({ route, navigation }) => {
+const AnalyticsScreen: React.FC<AnalyticsScreenProps> = ({ route, navigation: _navigation }) => {
   const { theme } = useTheme();
   const { influencers } = useInfluencerData();
   const [selectedPeriod, setSelectedPeriod] = useState<'week' | 'month' | 'quarter' | 'year'>('month');
@@ -55,7 +55,7 @@ const AnalyticsScreen: React.FC<AnalyticsScreenProps> = ({ route, navigation }) 
   /**
    * Load analytics data for the selected period
    */
-  const loadAnalyticsData = async () => {
+  const loadAnalyticsData = useCallback(async () => {
     setLoading(true);
     try {
       // Mock analytics data - replace with actual API call
@@ -76,7 +76,7 @@ const AnalyticsScreen: React.FC<AnalyticsScreenProps> = ({ route, navigation }) 
     } finally {
       setLoading(false);
     }
-  };
+  }, [selectedPeriod]);
 
   /**
    * Generate mock chart data based on period
@@ -123,7 +123,7 @@ const AnalyticsScreen: React.FC<AnalyticsScreenProps> = ({ route, navigation }) 
   // Load data on component mount and period change
   useEffect(() => {
     loadAnalyticsData();
-  }, [selectedPeriod]);
+  }, [selectedPeriod, loadAnalyticsData]);
 
   const styles = createStyles(theme);
 
