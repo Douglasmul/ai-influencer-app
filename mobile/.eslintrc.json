@@ -1,5 +1,7 @@
 {
   "extends": ["expo"],
+  "parser": "@typescript-eslint/parser",
+  "plugins": ["@typescript-eslint"],
   "env": {
     "jest": true
   },
@@ -11,14 +13,55 @@
     "consistent-return": "error",
     "curly": "error",
     "eqeqeq": "error",
-    "no-multi-spaces": "error"
+    "no-multi-spaces": "error",
+    "no-restricted-globals": [
+      "error",
+      {
+        "name": "document",
+        "message": "Use environment guards from utils/environmentGuards instead of direct DOM access in React Native"
+      },
+      {
+        "name": "window",
+        "message": "Use environment guards from utils/environmentGuards instead of direct window access in React Native"
+      }
+    ],
+    "no-restricted-syntax": [
+      "error",
+      {
+        "selector": "MemberExpression[object.name='document'][property.name='head']",
+        "message": "Use safeDocumentHeadOperation from utils/environmentGuards instead of direct document.head access"
+      },
+      {
+        "selector": "MemberExpression[object.name='document'][property.name='createElement']",
+        "message": "Use safeDOMOperation from utils/environmentGuards for DOM manipulation"
+      },
+      {
+        "selector": "CallExpression[callee.object.name='document'][callee.property.name=/^(getElementById|querySelector|querySelectorAll)$/]",
+        "message": "Use safeDOMOperation from utils/environmentGuards for DOM queries"
+      }
+    ]
   },
   "ignorePatterns": ["node_modules/", "dist/", "build/", "coverage/"],
   "overrides": [
     {
       "files": ["*.ts", "*.tsx"],
+      "parser": "@typescript-eslint/parser",
       "rules": {
         "indent": "off"
+      }
+    },
+    {
+      "files": ["__tests__/**/*", "*.test.*", "*.spec.*"],
+      "rules": {
+        "no-restricted-globals": "off",
+        "no-restricted-syntax": "off"
+      }
+    },
+    {
+      "files": ["utils/environmentGuards.*"],
+      "rules": {
+        "no-restricted-globals": "off",
+        "no-restricted-syntax": "off"
       }
     }
   ]
